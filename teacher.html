@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSSE — Teacher Dashboard</title>
+  <meta name="description" content="Nawaz Sharif School of Eminence — Teacher Dashboard">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="app-shell">
+
+  <!-- ════════ SIDEBAR ════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo-placeholder">NSSE</div>
+      <div class="sidebar-brand-text">
+        <span class="sidebar-brand-name">Nawaz Sharif School<br>of Eminence</span>
+        <span class="sidebar-brand-sub">Teacher Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Main</div>
+        <div class="nav-item active" onclick="showSection('dashboard')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">home</span></span> Dashboard</div>
+        <div class="nav-item" onclick="showSection('classes')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">menu_book</span></span> My Classes</div>
+        <div class="nav-item" onclick="showSection('attendance')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span></span> Mark Attendance</div>
+        <div class="nav-item" onclick="showSection('results')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">bar_chart</span></span> Upload Results</div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Personal</div>
+        <div class="nav-item" onclick="showSection('schedule')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span></span> My Schedule</div>
+        <div class="nav-item" onclick="showSection('diary')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">book</span></span> Class Diary</div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebarAvatar">AN</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebarName">Mr. Asad Noor</span>
+          <span class="user-role">Teacher</span>
+        </div>
+        <button class="logout-btn" onclick="Auth.logout()" title="Logout"><span class="material-symbols-outlined" style="font-size: 1.1rem;">logout</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════════ MAIN CONTENT ════════ -->
+  <div class="main-content">
+    <header class="top-header">
+      <div class="header-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div>
+          <div class="page-title" id="pageTitle">Teacher Dashboard</div>
+          <div class="page-subtitle" id="pageSubtitle">Today's Schedule: 4 Classes</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-date" id="headerDate">—</div>
+        <button class="notif-btn"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">notifications</span><span class="notif-dot"></span></button>
+        <div class="header-avatar" id="headerAvatar">AN</div>
+      </div>
+    </header>
+
+    <main class="page-body">
+
+      <!-- ── DASHBOARD ── -->
+      <section id="sec-dashboard">
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner animate-fade-up">
+          <div class="welcome-text">
+            <div class="welcome-greeting">Good Evening, Teacher</div>
+            <div class="welcome-name" id="welcomeName">Mr. Asad Noor</div>
+            <div class="welcome-sub"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span> Today's Schedule: 4 Classes · Mathematics & Science</div>
+          </div>
+          <div class="welcome-art"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">square_foot</span></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrap lime"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">menu_book</span></div>
+            <div class="stat-data">
+              <div class="stat-val">4</div>
+              <div class="stat-label">Classes Today</div>
+              <div class="stat-change up">↑ 2 remaining</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap green"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span></div>
+            <div class="stat-data">
+              <div class="stat-val">94%</div>
+              <div class="stat-label">Class Attendance</div>
+              <div class="stat-change up">↑ Above average</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap warn"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">hourglass_empty</span></div>
+            <div class="stat-data">
+              <div class="stat-val">2</div>
+              <div class="stat-label">Pending Results</div>
+              <div class="stat-change down">↓ Due this week</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Schedule Timeline + Quick Mark -->
+        <div class="content-grid content-grid-2">
+
+          <!-- Schedule -->
+          <div class="card">
+            <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span> Today's Period Schedule</h3></div>
+            <div class="card-body">
+              <div class="timeline" id="scheduleTimeline"></div>
+            </div>
+          </div>
+
+          <!-- Quick Attendance Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span> Quick Mark — Grade 9-A</h3>
+              <span class="badge badge-lime">Math · 08:00 AM</span>
+            </div>
+            <div class="card-body" style="padding:0;">
+              <div id="quickAttList"></div>
+              <div style="padding:var(--space-4); border-top:1px solid var(--gray-100);">
+                <button class="btn btn-primary w-full" onclick="submitAttendance()">
+                  <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">save</span> Submit Attendance
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── MY CLASSES ── -->
+      <section id="sec-classes" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">My Assigned Classes</h2>
+          <span class="badge badge-green">4 Classes</span>
+        </div>
+        <div class="class-grid" id="myClassGrid"></div>
+      </section>
+
+      <!-- ── MARK ATTENDANCE ── -->
+      <section id="sec-attendance" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Mark Attendance</h2>
+          <span class="badge badge-lime">15 June 2026</span>
+        </div>
+
+        <!-- Class Selector -->
+        <div class="card mb-4" style="margin-bottom:var(--space-4);">
+          <div class="card-body" style="padding:var(--space-4);">
+            <div class="flex gap-3 items-center" style="flex-wrap:wrap;">
+              <span style="font-weight:600; color:var(--green-dark);">Select Class:</span>
+              <div id="classTabBar" class="flex gap-2" style="flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="selectClass(0,this)">Grade 9-A · Math</button>
+                <button class="btn btn-outline btn-sm" onclick="selectClass(1,this)">Grade 9-B · Math</button>
+                <button class="btn btn-outline btn-sm" onclick="selectClass(2,this)">Grade 8-A · Math</button>
+                <button class="btn btn-outline btn-sm" onclick="selectClass(3,this)">Grade 7-A · Sci</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Sheet -->
+        <div class="card">
+          <div class="card-header">
+            <h3 id="attClassTitle"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">content_paste</span> Attendance — Grade 9-A · Mathematics</h3>
+            <div class="flex gap-2">
+              <button class="btn btn-outline btn-sm" onclick="markAll('present')"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span> All Present</button>
+              <button class="btn btn-outline btn-sm" onclick="markAll('absent')"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">cancel</span> All Absent</button>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div id="fullAttList"></div>
+            <div style="padding:var(--space-5); border-top:1px solid var(--gray-100); display:flex; gap:var(--space-3); align-items:center; justify-content:space-between;">
+              <div style="font-size:.85rem; color:var(--text-muted);">
+                <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span> <span id="presentCount">0</span> Present &nbsp;
+                <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">cancel</span> <span id="absentCount">0</span> Absent &nbsp;
+                ⏰ <span id="lateCount">0</span> Late
+              </div>
+              <button class="btn btn-primary" onclick="submitAttendance(true)"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">save</span> Submit & Save</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── UPLOAD RESULTS ── -->
+      <section id="sec-results" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Upload Results</h2>
+          <span class="badge badge-warn">2 Pending</span>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="content-grid content-grid-2" style="gap:var(--space-5);">
+              <div>
+                <div class="form-group mb-4">
+                  <label class="form-label">Select Class</label>
+                  <select class="form-control" id="resultClassSel" onchange="loadResultTable()">
+                    <option value="0">Grade 9 – Section A</option>
+                    <option value="1">Grade 9 – Section B</option>
+                    <option value="2">Grade 8 – Section A</option>
+                    <option value="3">Grade 7 – Section A</option>
+                  </select>
+                </div>
+                <div class="form-group mb-4">
+                  <label class="form-label">Exam Type</label>
+                  <select class="form-control">
+                    <option>Monthly Test — June 2026</option>
+                    <option>Mid-Term Exam</option>
+                    <option>Final Exam</option>
+                  </select>
+                </div>
+                <div class="form-group mb-4">
+                  <label class="form-label">Total Marks</label>
+                  <input class="form-control" type="number" value="100">
+                </div>
+                <button class="btn btn-primary" onclick="submitResults()"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">upload</span> Upload Results</button>
+              </div>
+
+              <div>
+                <div class="form-label mb-2">Enter Marks</div>
+                <div id="resultTable">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead><tr><th>Roll</th><th>Student Name</th><th>Marks / 100</th><th>Grade</th></tr></thead>
+                      <tbody id="resultTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SCHEDULE ── -->
+      <section id="sec-schedule" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">My Weekly Schedule</h2>
+          <span class="badge badge-lime">Monday</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span> Today's Periods</h3></div>
+          <div class="card-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Time</th><th>Subject</th><th>Class</th><th>Room</th><th>Status</th></tr></thead>
+                <tbody id="scheduleTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── DIARY ── -->
+      <section id="sec-diary" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Class Diary</h2>
+          <button class="btn btn-primary btn-sm" onclick="openModal('modalAddDiary')">+ Add Entry</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">book</span> Homework & Assignments</h3></div>
+          <div class="card-body" id="diaryList"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-backdrop" id="modalAddDiary">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">book</span> Add Diary Entry</h3>
+      <button class="modal-close" onclick="closeModal('modalAddDiary')"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">close</span></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group mb-4">
+        <label class="form-label">Class</label>
+        <select class="form-control" id="diaryClassInput"><option>Grade 9-A</option><option>Grade 9-B</option><option>Grade 8-A</option></select>
+      </div>
+      <div class="form-group mb-4">
+        <label class="form-label">Subject</label>
+        <input class="form-control" id="diarySubjectInput" value="Mathematics">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Homework / Instruction</label>
+        <textarea class="form-control" id="diaryTextInput" rows="4" placeholder="Enter homework details..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modalAddDiary')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDiary()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script>
+'use strict';
+
+/* ── Auth ── */
+const session = Auth.requireAuth(['teacher']);
+if (session) {
+  document.getElementById('sidebarAvatar').textContent = session.avatar;
+  document.getElementById('sidebarName').textContent   = session.name;
+  document.getElementById('headerAvatar').textContent  = session.avatar;
+  document.getElementById('welcomeName').textContent   = session.name;
+}
+
+document.getElementById('headerDate').textContent =
+  new Date().toLocaleDateString('en-PK',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+
+/* ── Section Nav ── */
+const sections = ['dashboard','classes','attendance','results','schedule','diary'];
+const titles = {
+  dashboard:  ['Teacher Dashboard', "Today's Schedule: 4 Classes"],
+  classes:    ['My Classes', 'Your assigned subjects and sections'],
+  attendance: ['Mark Attendance', 'Record daily student attendance'],
+  results:    ['Upload Results', 'Enter and upload exam marks'],
+  schedule:   ['My Schedule', "Today's period timetable"],
+  diary:      ['Class Diary', 'Homework and assignment entries'],
+};
+
+function showSection(name) {
+  sections.forEach(s => {
+    const el = document.getElementById(`sec-${s}`);
+    if (el) el.classList.toggle('hidden', s !== name);
+  });
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  event && event.currentTarget && event.currentTarget.classList.add('active');
+  const [t, s] = titles[name] || ['Dashboard',''];
+  document.getElementById('pageTitle').textContent    = t;
+  document.getElementById('pageSubtitle').textContent = s;
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('active');
+}
+function openModal(id)  { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function showToast(msg) {
+  const tc = document.getElementById('toast-container');
+  const t  = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  tc.appendChild(t); setTimeout(() => t.remove(), 3500);
+}
+
+/* ── Attendance State ── */
+const attState = {};
+
+function renderAttendanceList(containerId, students) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  students.forEach(s => { if (!attState[s.roll]) attState[s.roll] = 'present'; });
+  el.innerHTML = students.map(s => `
+    <div class="attendance-row">
+      <div class="att-student">
+        <div class="att-avatar">${s.avatar}</div>
+        <div>
+          <div class="att-name">${s.name}</div>
+          <div class="att-roll">Roll: ${s.roll}</div>
+        </div>
+      </div>
+      <div class="att-toggle">
+        <button class="att-btn present ${attState[s.roll]==='present'?'active':''}"
+          onclick="setAtt('${s.roll}','present',this)">P</button>
+        <button class="att-btn absent ${attState[s.roll]==='absent'?'active':''}"
+          onclick="setAtt('${s.roll}','absent',this)">A</button>
+        <button class="att-btn late ${attState[s.roll]==='late'?'active':''}"
+          onclick="setAtt('${s.roll}','late',this)">L</button>
+      </div>
+    </div>
+  `).join('');
+  updateCounts();
+}
+
+function setAtt(roll, status, btn) {
+  attState[roll] = status;
+  const row = btn.closest('.attendance-row');
+  row.querySelectorAll('.att-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateCounts();
+}
+
+function markAll(status) {
+  Object.keys(attState).forEach(k => attState[k] = status);
+  renderAttendanceList('fullAttList', NSSE_DATA.students_9A);
+}
+
+function updateCounts() {
+  const vals = Object.values(attState);
+  const p = document.getElementById('presentCount');
+  const a = document.getElementById('absentCount');
+  const l = document.getElementById('lateCount');
+  if (p) p.textContent = vals.filter(v => v==='present').length;
+  if (a) a.textContent = vals.filter(v => v==='absent').length;
+  if (l) l.textContent = vals.filter(v => v==='late').length;
+}
+
+function submitAttendance(full) {
+  // In a real app, this would save attState to the DB per class/date.
+  // For the demo, we update the stats so they reflect the change
+  const vals = Object.values(attState);
+  const present = vals.filter(v => v==='present').length;
+  showToast(`<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span> Attendance submitted successfully! (${present} Present)`);
+}
+
+function selectClass(idx, btn) {
+  document.querySelectorAll('#classTabBar button').forEach(b => {
+    b.className = 'btn btn-outline btn-sm';
+  });
+  btn.className = 'btn btn-primary btn-sm';
+  const c = NSSE_DATA.teacherClasses[idx];
+  document.getElementById('attClassTitle').textContent =
+    `<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">content_paste</span> Attendance — ${c.class}-${c.section} · ${c.subject}`;
+  renderAttendanceList('fullAttList', NSSE_DATA.students_9A);
+}
+
+/* ── My Classes Grid ── */
+function renderMyClasses() {
+  const grid = document.getElementById('myClassGrid');
+  if (!grid) return;
+  grid.innerHTML = NSSE_DATA.teacherClasses.map(c => `
+    <div class="class-card">
+      <div class="class-card-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">square_foot</span></div>
+      <div class="class-card-name">${c.class} – ${c.section}</div>
+      <div class="class-card-sec">${c.subject}</div>
+      <div class="class-card-students"><strong>${c.students}</strong> Students</div>
+      <div style="font-size:.75rem; color:var(--text-muted); margin-top:4px;">⏰ ${c.period} · ${c.room}</div>
+      <button class="btn btn-primary btn-sm" style="margin-top:var(--space-3); width:100%;"
+        onclick="showSection('attendance')"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span> Mark Attendance</button>
+    </div>
+  `).join('');
+}
+
+/* ── Schedule Timeline ── */
+function renderScheduleTimeline() {
+  const el = document.getElementById('scheduleTimeline');
+  if (!el) return;
+  const icons = { done: '<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span>', current: '<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">radio_button_checked</span>', upcoming: '<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">hourglass_empty</span>' };
+  el.innerHTML = NSSE_DATA.schedule.periods.map(p => `
+    <div class="timeline-item">
+      <div class="timeline-dot">${icons[p.status]}</div>
+      <div class="timeline-content">
+        <div class="timeline-title">${p.subject} — ${p.class}</div>
+        <div class="timeline-sub">⏰ ${p.time} · 📍 ${p.room}
+          ${p.status==='current' ? '<span class="badge badge-lime" style="margin-left:8px">Now</span>' : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderScheduleTable() {
+  const tbody = document.getElementById('scheduleTableBody');
+  if (!tbody) return;
+  const badges = { done: 'badge-green', current: 'badge-lime', upcoming: 'badge-info' };
+  const labels = { done: 'Completed', current: 'In Progress', upcoming: 'Upcoming' };
+  tbody.innerHTML = NSSE_DATA.schedule.periods.map(p => `
+    <tr>
+      <td>${p.time}</td>
+      <td><strong>${p.subject}</strong></td>
+      <td>${p.class}</td>
+      <td>${p.room}</td>
+      <td><span class="badge ${badges[p.status]}">${labels[p.status]}</span></td>
+    </tr>
+  `).join('');
+}
+
+/* ── Result Table ── */
+function loadResultTable() {
+  const tbody = document.getElementById('resultTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = NSSE_DATA.students_9A.map(s => `
+    <tr>
+      <td>${s.roll}</td>
+      <td>${s.name}</td>
+      <td>
+        <input type="number" min="0" max="100" value="${Math.floor(60+Math.random()*35)}"
+          style="width:70px; padding:4px 8px; border:2px solid var(--gray-200); border-radius:6px; font-size:.85rem;"
+          oninput="calcGrade(this)">
+      </td>
+      <td class="grade-cell">—</td>
+    </tr>
+  `).join('');
+  tbody.querySelectorAll('input').forEach(inp => calcGrade(inp));
+}
+
+function calcGrade(inp) {
+  const v = parseInt(inp.value);
+  const cell = inp.closest('tr').querySelector('.grade-cell');
+  let grade = 'F', color = 'var(--danger)';
+  if (v >= 90) { grade = 'A+'; color = 'var(--success)'; }
+  else if (v >= 80) { grade = 'A';  color = 'var(--success)'; }
+  else if (v >= 70) { grade = 'B+'; color = 'var(--green-primary)'; }
+  else if (v >= 60) { grade = 'B';  color = 'var(--green-mid)'; }
+  else if (v >= 50) { grade = 'C';  color = 'var(--warning)'; }
+  cell.innerHTML = `<span style="font-weight:700; color:${color};">${grade}</span>`;
+}
+
+function submitResults() { showToast('<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">upload</span> Results uploaded successfully!'); }
+
+/* ── Diary ── */
+function renderDiary() {
+  const el = document.getElementById('diaryList');
+  if (!el) return;
+  el.innerHTML = NSSE_DATA.diary.map(d => `
+    <div class="diary-entry">
+      <div class="diary-subject">${d.subject}</div>
+      <div class="diary-text">${d.text}</div>
+      <div class="diary-date"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span> ${d.date}</div>
+    </div>
+  `).join('');
+}
+
+function saveDiary() {
+  const cls = document.getElementById('diaryClassInput').value;
+  const sub = document.getElementById('diarySubjectInput').value;
+  const text = document.getElementById('diaryTextInput').value;
+
+  if (text) {
+    const d = new Date();
+    NSSE_DATA.diary.unshift({
+      subject: sub + ' (' + cls + ')',
+      date: d.getDate() + ' Jun 2026',
+      text: text
+    });
+    saveDB();
+    renderDiary();
+  }
+  closeModal('modalAddDiary');
+  showToast('Diary entry added!');
+}
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderAttendanceList('quickAttList', NSSE_DATA.students_9A.slice(0,5));
+  renderAttendanceList('fullAttList', NSSE_DATA.students_9A);
+  renderMyClasses();
+  renderScheduleTimeline();
+  renderScheduleTable();
+  renderDiary();
+  loadResultTable();
+});
+</script>
+</body>
+</html>

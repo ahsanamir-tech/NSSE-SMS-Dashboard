@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSSE — Admin Dashboard</title>
+  <meta name="description" content="Nawaz Sharif School of Eminence — Admin & Principal Dashboard">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+
+<!-- Sidebar overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="app-shell">
+
+  <!-- ════════════════════════════════════════
+       SIDEBAR
+  ════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo-placeholder">NSSE</div>
+      <div class="sidebar-brand-text">
+        <span class="sidebar-brand-name">Nawaz Sharif School<br>of Eminence</span>
+        <span class="sidebar-brand-sub">Admin Portal</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Main</div>
+        <div class="nav-item active" onclick="showSection('dashboard')">
+          <span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">home</span></span> Dashboard
+        </div>
+        <div class="nav-item" onclick="showSection('classes')">
+          <span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">menu_book</span></span> Class Listing
+        </div>
+        <div class="nav-item" onclick="showSection('staff')">
+          <span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">groups</span></span> Staff Management
+        </div>
+        <div class="nav-item" onclick="showSection('admissions')">
+          <span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">edit_document</span></span> Admissions
+          <span class="nav-badge" id="admBadge">4</span>
+        </div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Academics</div>
+        <div class="nav-item" onclick="showSection('attendance')">
+          <span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span></span> Attendance Records
+        </div>
+        <div class="nav-item" onclick="showSection('results')">
+          <span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">bar_chart</span></span> Results & Reports
+        </div>
+      </div>
+      <div class="nav-group" id="navGroupFinance">
+        <div class="nav-group-label">Finance</div>
+        <div class="nav-item" onclick="showSection('finance')" id="navFinance">
+          <span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">account_balance_wallet</span></span> Finance Reports
+        </div>
+        <div class="nav-item" onclick="showSection('vouchers')" id="navVouchers">
+          <span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">receipt_long</span></span> Fee Vouchers
+        </div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">System</div>
+        <div class="nav-item" onclick="showSection('settings')">
+          <span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">settings</span></span> Settings
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebarAvatar">SM</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebarName">Loading...</span>
+          <span class="user-role" id="sidebarRole">Admin</span>
+        </div>
+        <button class="logout-btn" onclick="Auth.logout()" title="Logout"><span class="material-symbols-outlined" style="font-size: 1.1rem;">logout</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════ -->
+  <div class="main-content">
+
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div>
+          <div class="page-title" id="pageTitle">Dashboard</div>
+          <div class="page-subtitle" id="pageSubtitle">Welcome to NSSE Admin Portal</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-date" id="headerDate">—</div>
+        <button class="notif-btn" title="Notifications">
+          <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">notifications</span><span class="notif-dot"></span>
+        </button>
+        <div class="header-avatar" id="headerAvatar" title="Profile">SM</div>
+      </div>
+    </header>
+
+    <!-- Page Content Sections -->
+    <main class="page-body">
+
+      <!-- ── DASHBOARD SECTION ── -->
+      <section id="sec-dashboard">
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner animate-fade-up">
+          <div class="welcome-text">
+            <div class="welcome-greeting">Good Evening</div>
+            <div class="welcome-name" id="welcomeName">Principal Sadia Malik</div>
+            <div class="welcome-sub"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span> Monday, 15 June 2026 · Session 2025–2026</div>
+          </div>
+          <div class="welcome-stats">
+            <div class="welcome-stat">
+              <div class="welcome-stat-val">690</div>
+              <div class="welcome-stat-label">Students</div>
+            </div>
+            <div class="welcome-stat">
+              <div class="welcome-stat-val">42</div>
+              <div class="welcome-stat-label">Staff</div>
+            </div>
+            <div class="welcome-stat">
+              <div class="welcome-stat-val">12</div>
+              <div class="welcome-stat-label">Classes</div>
+            </div>
+          </div>
+          <div class="welcome-art"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">school</span></div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrap lime"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">account_balance_wallet</span></div>
+            <div class="stat-data">
+              <div class="stat-val" data-count="2847500" data-prefix="PKR ">PKR 0</div>
+              <div class="stat-label">Total Fee Collection</div>
+              <div class="stat-change up">↑ +12.4% this month</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap danger"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">cancel</span></div>
+            <div class="stat-data">
+              <div class="stat-val" data-count="27">0</div>
+              <div class="stat-label">Total Absentees Today</div>
+              <div class="stat-change down">↓ 3 more than yesterday</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap green"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span></div>
+            <div class="stat-data">
+              <div class="stat-val" data-count="96" data-suffix="%">0%</div>
+              <div class="stat-label">Overall Attendance</div>
+              <div class="stat-change up">↑ Above target 95%</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap warn"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">hourglass_empty</span></div>
+            <div class="stat-data">
+              <div class="stat-val" data-count="5">0</div>
+              <div class="stat-label">Pending Results Upload</div>
+              <div class="stat-change down">↓ Needs attention</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions + Recent Activity -->
+        <div class="content-grid content-grid-3-1">
+
+          <!-- Finance Chart -->
+          <div class="card">
+            <div class="card-header">
+              <h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">trending_up</span> Fee vs Expenses — 2026</h3>
+              <span class="badge badge-lime">Live Data</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="financeChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div>
+            <div class="section-header">
+              <h2 class="section-title">Quick Actions</h2>
+            </div>
+            <div class="action-panel">
+              <div class="action-btn-card" onclick="openAddStaffModal()">
+                <span class="action-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">person_add</span></span>
+                <span class="action-label">Add Staff</span>
+                <span class="action-sub">Register new employee</span>
+              </div>
+              <div class="action-btn-card" onclick="showSection('admissions')">
+                <span class="action-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">edit_document</span></span>
+                <span class="action-label">Approve Admission</span>
+                <span class="action-sub" id="admQuickText">4 pending requests</span>
+              </div>
+              <div class="action-btn-card" onclick="showSection('finance')">
+                <span class="action-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">bar_chart</span></span>
+                <span class="action-label">Finance Report</span>
+                <span class="action-sub">Monthly summary</span>
+              </div>
+              <div class="action-btn-card" onclick="showSection('results')">
+                <span class="action-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">content_paste</span></span>
+                <span class="action-label">View Results</span>
+                <span class="action-sub" id="resQuickText">5 pending uploads</span>
+              </div>
+            </div>
+
+            <!-- Attendance Ring -->
+            <div class="card mt-4">
+              <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">track_changes</span> Today's Attendance</h3></div>
+              <div class="card-body text-center">
+                <div class="gpa-display">
+                  <div class="progress-ring">
+                    <svg width="110" height="110" viewBox="0 0 110 110">
+                      <circle class="ring-bg" cx="55" cy="55" r="46" stroke-width="10"/>
+                      <circle class="ring-fill" id="attendRing" cx="55" cy="55" r="46" stroke-width="10"
+                        stroke-dasharray="289" stroke-dashoffset="289"/>
+                    </svg>
+                    <div class="ring-text" style="font-size:1.3rem;">96%</div>
+                  </div>
+                  <div>
+                    <div style="font-size:.85rem; color:var(--text-muted);">663 Present / 690 Total</div>
+                    <div style="font-size:.8rem; color:var(--danger); margin-top:4px;">27 Absent today</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Admissions Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">edit_document</span> Recent Admission Requests</h3>
+            <button class="btn btn-outline btn-sm" style="color:#fff; border-color:rgba(255,255,255,0.5);" onclick="showSection('admissions')">View All</button>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table class="data-table" id="admTable">
+                <thead>
+                  <tr>
+                    <th>#</th><th>Student Name</th><th>Apply Date</th>
+                    <th>Class Applied</th><th>Guardian</th><th>Status</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── CLASS LISTING SECTION ── -->
+      <section id="sec-classes" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Class Listing — ECE to Grade 10</h2>
+          <div class="flex gap-2">
+            <span class="badge badge-green">12 Classes Active</span>
+            <button class="btn btn-primary btn-sm" onclick="openModal('modalAddClass')">+ Add Class</button>
+          </div>
+        </div>
+        <div class="class-grid" id="classGrid"></div>
+      </section>
+
+      <!-- ── STAFF SECTION ── -->
+      <section id="sec-staff" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Staff Management</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAddStaffModal()">+ Add Staff</button>
+        </div>
+        <div class="card">
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Joining</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="staffTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ADMISSIONS SECTION ── -->
+      <section id="sec-admissions" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Admission Applications</h2>
+          <span class="badge badge-warn" id="admissionsCounter">4 Pending Review</span>
+        </div>
+        <div class="card">
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>#</th><th>Student Name</th><th>Apply Date</th><th>Class</th><th>Guardian</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="fullAdmTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FINANCE SECTION ── -->
+      <section id="sec-finance" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Finance Reports</h2>
+          <span class="badge badge-lime">Session 2025–2026</span>
+        </div>
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="stat-card">
+            <div class="stat-icon-wrap lime"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">account_balance_wallet</span></div>
+            <div class="stat-data">
+              <div class="stat-val">PKR 28.5L</div>
+              <div class="stat-label">Total Collection</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap warn"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">payments</span></div>
+            <div class="stat-data">
+              <div class="stat-val">PKR 19.2L</div>
+              <div class="stat-label">Total Expenses</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap danger"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">warning</span></div>
+            <div class="stat-data">
+              <div class="stat-val">PKR 3.9L</div>
+              <div class="stat-label">Pending Fees</div>
+            </div>
+          </div>
+        </div>
+        <div class="card mt-4">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">bar_chart</span> Monthly Comparison — Fee vs Expenses</h3></div>
+          <div class="card-body">
+            <div class="chart-container" style="height:300px;">
+              <canvas id="financeChart2"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ATTENDANCE RECORDS ── -->
+      <section id="sec-attendance" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Attendance Records</h2>
+          <span class="badge badge-green">Today: 96.1%</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span> Class-wise Attendance — 15 June 2026</h3></div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Class</th><th>Section</th><th>Total</th><th>Present</th><th>Absent</th><th>Attendance %</th></tr></thead>
+                <tbody id="attRecordsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card mt-4">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">groups</span> Staff Attendance — 15 June 2026</h3></div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Staff Name</th><th>Department</th><th>Status</th><th>Time In</th><th>Time Out</th></tr></thead>
+                <tbody id="staffAttRecordsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── RESULTS ── -->
+      <section id="sec-results" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Results & Reports</h2>
+          <span class="badge badge-warn" id="resCounter">5 Pending Uploads</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">content_paste</span> Class-wise Result Status</h3></div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Class</th><th>Subject</th><th>Teacher</th><th>Exam Date</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="resultBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FEE VOUCHERS ── -->
+      <section id="sec-vouchers" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Fee Voucher Management</h2>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">receipt_long</span> Generate Fee Voucher</h3></div>
+          <div class="card-body">
+            <div class="content-grid content-grid-2">
+              <div>
+                <div class="form-group mb-4">
+                  <label class="form-label">Select Class</label>
+                  <select class="form-control">
+                    <option>Grade 9 – Section A</option>
+                    <option>Grade 9 – Section B</option>
+                    <option>Grade 10 – Section A</option>
+                  </select>
+                </div>
+                <div class="form-group mb-4">
+                  <label class="form-label">Month</label>
+                  <select class="form-control">
+                    <option>June 2026</option>
+                    <option>May 2026</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" onclick="generateFeeVoucher(NSSE_DATA.feeVoucher, NSSE_DATA.school)">
+                  <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">print</span> Generate & Print Vouchers
+                </button>
+              </div>
+              <div class="voucher-preview">
+                <div style="text-align:center; color:var(--text-muted); font-size:.9rem; padding:var(--space-8);">
+                  📄 Select class and month to preview voucher
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SETTINGS ── -->
+      <section id="sec-settings" class="hidden">
+        <div class="section-header"><h2 class="section-title">System Settings</h2></div>
+        <div class="card">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">business</span> School Profile</h3></div>
+          <div class="card-body">
+            <div class="content-grid content-grid-2" style="gap:var(--space-4);">
+              <div class="form-group">
+                <label class="form-label">School Name</label>
+                <input type="text" class="form-control" id="setSchoolName" value="Nawaz Sharif School of Eminence">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Academic Session</label>
+                <input type="text" class="form-control" id="setSession" value="2025–2026">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Contact Email</label>
+                <input type="email" class="form-control" id="setEmail" value="info@nsse.edu.pk">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Contact Phone</label>
+                <input type="text" class="form-control" id="setPhone" value="+92 42 111 222 333">
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">School Address</label>
+                <input type="text" class="form-control" id="setAddress" value="123 Education Boulevard, Lahore">
+              </div>
+            </div>
+            <div class="mt-6" style="display:flex; justify-content:flex-end;">
+              <button class="btn btn-primary" onclick="saveSettings()">
+                <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">save</span> Save Settings
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ════════ MODALS ════════ -->
+
+<!-- Add Staff Modal -->
+<div class="modal-backdrop" id="modalAddStaff">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="staffModalTitle"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">person_add</span> Add New Staff Member</h3>
+      <button class="modal-close" onclick="closeModal('modalAddStaff')"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">close</span></button>
+    </div>
+    <div class="modal-body">
+      <div class="content-grid content-grid-2" style="gap:var(--space-4);">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-control" id="staffNameInput" placeholder="e.g. Mr. Ahmad Ali">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CNIC</label>
+          <input class="form-control" placeholder="35202-XXXXXXX-X">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Department</label>
+          <select class="form-control" id="staffDeptInput">
+            <option>Mathematics</option><option>English</option>
+            <option>Urdu</option><option>Science</option>
+            <option>Computer</option><option>Islamiat</option>
+            <option>Management</option><option>Security</option>
+            <option>Transport</option><option>Maintenance</option>
+            <option>Admin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Designation</label>
+          <select class="form-control" id="staffDesigInput">
+            <option>Teacher</option><option>Senior Teacher</option>
+            <option>Lab In-Charge</option><option>Admin Staff</option>
+            <option>Principal</option><option>Guard</option>
+            <option>Driver</option><option>Cleaner</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-control" placeholder="+92-3XX-XXXXXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Joining Date</label>
+          <input class="form-control" type="date" id="staffJoinInput">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modalAddStaff')">Cancel</button>
+      <button class="btn btn-primary" id="staffModalBtn" onclick="saveStaff()"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">save</span> Save Staff</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Class Modal -->
+<div class="modal-backdrop" id="modalAddClass">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">menu_book</span> Add New Class</h3>
+      <button class="modal-close" onclick="closeModal('modalAddClass')"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">close</span></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group mb-4">
+        <label class="form-label">Class Name</label>
+        <input class="form-control" id="classNameInput" placeholder="e.g. Grade 11">
+      </div>
+      <div class="form-group mb-4">
+        <label class="form-label">Sections</label>
+        <input class="form-control" id="classSecInput" placeholder="e.g. A, B, C">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Class Teacher</label>
+        <select class="form-control" id="classTeacherInput">
+          <option>Mr. Asad Noor</option>
+          <option>Mrs. Saira Ahmed</option>
+          <option>Mr. Farhan Khan</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modalAddClass')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveClass()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/voucher.js"></script>
+<script>
+'use strict';
+
+/* ── Auth Guard ── */
+const session = Auth.requireAuth(['super_admin','director','principal','accounts','admission']);
+if (session) {
+  document.getElementById('sidebarAvatar').textContent = session.avatar;
+  document.getElementById('sidebarName').textContent   = session.name;
+  document.getElementById('sidebarRole').textContent   = session.roleLabel;
+  document.getElementById('headerAvatar').textContent  = session.avatar;
+  document.getElementById('welcomeName').textContent   = session.name;
+}
+
+/* ── Date ── */
+document.getElementById('headerDate').textContent =
+  new Date().toLocaleDateString('en-PK',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+
+/* ── Section Navigation ── */
+const sections = ['dashboard','classes','staff','admissions','finance','attendance','results','vouchers','settings'];
+const titles = {
+  dashboard: ['Dashboard','Welcome to NSSE Admin Portal'],
+  classes:   ['Class Listing','Manage all grades ECE – Grade 10'],
+  staff:     ['Staff Management','All teaching and admin staff'],
+  admissions:['Admissions','Review and approve applications'],
+  finance:   ['Finance Reports','Fee collection vs expenses'],
+  attendance:['Attendance Records','Daily class attendance overview'],
+  results:   ['Results & Reports','Upload and manage exam results'],
+  vouchers:  ['Fee Vouchers','Generate and print fee vouchers'],
+  settings:  ['Settings','Configure system preferences'],
+};
+
+function showSection(name) {
+  sections.forEach(s => {
+    const el = document.getElementById(`sec-${s}`);
+    if (el) el.classList.toggle('hidden', s !== name);
+  });
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.remove('active');
+    if (item.textContent.trim().toLowerCase().includes(name.substring(0,5).toLowerCase())) {
+      item.classList.add('active');
+    }
+  });
+  const [title, sub] = titles[name] || ['Dashboard',''];
+  document.getElementById('pageTitle').textContent    = title;
+  document.getElementById('pageSubtitle').textContent = sub;
+
+  if (name === 'finance' && !window._chart2) initFinanceChart2();
+  if (name === 'attendance') {
+    renderAttendance();
+    renderStaffAttendance();
+  }
+  if (name === 'results')    renderResults();
+}
+
+/* ── Sidebar toggle ── */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('active');
+}
+
+/* ── Modals ── */
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+document.querySelectorAll('.modal-backdrop').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+});
+
+/* ── Toast ── */
+function showToast(msg, type = '') {
+  const tc = document.getElementById('toast-container');
+  const t  = document.createElement('div');
+  t.className = `toast${type ? ' ' + type : ''}`;
+  t.textContent = msg;
+  tc.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+/* ── Animated Counters ── */
+function animateCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      if (target >= 100000) {
+        el.textContent = prefix + current.toLocaleString() + suffix;
+      } else {
+        el.textContent = prefix + current + suffix;
+      }
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  });
+}
+
+/* ── Attendance Ring ── */
+function animateRing() {
+  const circle = document.getElementById('attendRing');
+  if (!circle) return;
+  const pct = 96;
+  const r   = 46;
+  const circ = 2 * Math.PI * r;
+  const offset = circ - (pct / 100) * circ;
+  setTimeout(() => { circle.style.strokeDashoffset = offset; }, 300);
+}
+
+/* ── Finance Chart ── */
+function initFinanceChart() {
+  const ctx = document.getElementById('financeChart');
+  if (!ctx) return;
+  const d = NSSE_DATA.finance;
+  window._chart1 = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: d.months,
+      datasets: [
+        {
+          label: 'Fee Collection',
+          data: d.collections,
+          backgroundColor: 'rgba(120,200,50,.8)',
+          borderColor: '#78c832',
+          borderWidth: 2,
+          borderRadius: 8,
+        },
+        {
+          label: 'Expenses',
+          data: d.expenses,
+          backgroundColor: 'rgba(13,74,31,.5)',
+          borderColor: '#0d4a1f',
+          borderWidth: 2,
+          borderRadius: 8,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#1e3a1e', font: { family: 'Inter', size: 12 } } },
+        tooltip: {
+          callbacks: { label: ctx => `PKR ${ctx.raw.toLocaleString()}` }
+        }
+      },
+      scales: {
+        y: {
+          ticks: { callback: v => `PKR ${(v/1000).toFixed(0)}K`, color: '#5c7a5c', font:{size:11} },
+          grid: { color: 'rgba(184,212,184,.3)' }
+        },
+        x: { ticks: { color: '#5c7a5c', font:{size:11} }, grid: { display:false } }
+      }
+    }
+  });
+}
+
+function initFinanceChart2() {
+  const ctx = document.getElementById('financeChart2');
+  if (!ctx) return;
+  const d = NSSE_DATA.finance;
+  window._chart2 = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: d.months,
+      datasets: [
+        {
+          label: 'Fee Collection',
+          data: d.collections,
+          borderColor: '#78c832',
+          backgroundColor: 'rgba(120,200,50,.15)',
+          fill: true, tension: .4, pointBackgroundColor: '#78c832', pointRadius: 5,
+        },
+        {
+          label: 'Expenses',
+          data: d.expenses,
+          borderColor: '#0d4a1f',
+          backgroundColor: 'rgba(13,74,31,.1)',
+          fill: true, tension: .4, pointBackgroundColor: '#0d4a1f', pointRadius: 5,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#1e3a1e' } } },
+      scales: {
+        y: { ticks: { callback: v => `PKR ${(v/1000).toFixed(0)}K`, color:'#5c7a5c' }, grid:{color:'rgba(184,212,184,.3)'} },
+        x: { ticks: { color:'#5c7a5c' }, grid:{display:false} }
+      }
+    }
+  });
+}
+
+/* ── Admissions Table ── */
+function renderAdmissions(bodyId) {
+  if (!bodyId) {
+    renderAdmissions('admTableBody');
+    renderAdmissions('fullAdmTableBody');
+    return;
+  }
+  const tbody = document.getElementById(bodyId);
+  if (!tbody) return;
+  tbody.innerHTML = NSSE_DATA.pendingAdmissions.map((a, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><strong>${a.name}</strong></td>
+      <td>${a.applyDate}</td>
+      <td><span class="badge badge-info">${a.applyClass}</span></td>
+      <td>${a.guardian}</td>
+      <td><span class="badge ${a.status === 'Pending' ? 'badge-warn' : a.status === 'Approved' ? 'badge-green' : 'badge-info'}">${a.status}</span></td>
+      <td>
+        ${a.status === 'Approved'
+          ? `<button class="btn btn-sm btn-outline" onclick="revertAdm('${a.id}')"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">undo</span> Revert</button>`
+          : `<button class="btn btn-sm btn-primary" onclick="approveAdm('${a.id}')"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span> Approve</button>`
+        }
+      </td>
+    </tr>
+  `).join('');
+  
+  // Update counter
+  const pendingCount = NSSE_DATA.pendingAdmissions.filter(a => a.status !== 'Approved').length;
+  const countEl = document.getElementById('admissionsCounter');
+  if (countEl) countEl.textContent = pendingCount + ' Pending Review';
+  
+  const admBadge = document.getElementById('admBadge');
+  if (admBadge) admBadge.textContent = pendingCount;
+  
+  const admQuick = document.getElementById('admQuickText');
+  if (admQuick) admQuick.textContent = pendingCount + ' pending requests';
+}
+
+function approveAdm(id) {
+  const adm = NSSE_DATA.pendingAdmissions.find(a => a.id === id);
+  if (adm) { adm.status = 'Approved'; saveDB(); }
+  showToast(`Admission ${id} approved successfully!`);
+  renderAdmissions();
+}
+
+function revertAdm(id) {
+  const adm = NSSE_DATA.pendingAdmissions.find(a => a.id === id);
+  if (adm) { adm.status = 'Pending'; saveDB(); }
+  showToast(`Admission ${id} reverted to Pending.`);
+  renderAdmissions();
+}
+
+/* ── Class Grid ── */
+function renderClassGrid() {
+  const grid = document.getElementById('classGrid');
+  if (!grid) return;
+  grid.innerHTML = NSSE_DATA.classes.map((c, i) => `
+    <div class="class-card" style="animation-delay:${i * 0.04}s">
+      <span class="class-card-status">
+        <span class="badge ${c.status === 'Active' ? 'badge-green' : 'badge-warn'}">${c.status}</span>
+      </span>
+      <div class="class-card-icon">${c.icon}</div>
+      <div class="class-card-name">${c.name}</div>
+      <div class="class-card-sec">${c.sections.length} Section${c.sections.length > 1 ? 's' : ''}: ${c.sections.join(', ')}</div>
+      <div class="class-card-students">
+        <strong>${c.students}</strong> Students
+      </div>
+      <div style="font-size:.75rem; color:var(--text-muted); margin-top:4px;">👩‍<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">school</span> ${c.teacher}</div>
+    </div>
+  `).join('');
+}
+
+/* ── Staff Table ── */
+function renderStaff() {
+  const tbody = document.getElementById('staffTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = NSSE_DATA.staff.map(s => `
+    <tr>
+      <td><code style="font-size:.8rem; color:var(--green-primary)">${s.id}</code></td>
+      <td><strong>${s.name}</strong></td>
+      <td>${s.dept}</td>
+      <td>${s.designation}</td>
+      <td>${s.join}</td>
+      <td><span class="badge badge-green">${s.status}</span></td>
+      <td>
+        <button class="btn btn-sm btn-outline" onclick="editStaff('${s.id}')"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">edit</span> Edit</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+let editingStaffId = null;
+
+function openAddStaffModal() {
+  editingStaffId = null;
+  document.getElementById('staffModalTitle').innerHTML = '<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">person_add</span> Add New Staff Member';
+  document.getElementById('staffModalBtn').innerHTML = '<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">save</span> Save Staff';
+  
+  document.getElementById('staffNameInput').value = '';
+  document.getElementById('staffDeptInput').value = 'Mathematics';
+  document.getElementById('staffDesigInput').value = 'Teacher';
+  document.getElementById('staffJoinInput').value = '';
+  
+  openModal('modalAddStaff');
+}
+
+function editStaff(id) {
+  const staff = NSSE_DATA.staff.find(s => s.id === id);
+  if (!staff) return;
+  
+  editingStaffId = id;
+  document.getElementById('staffModalTitle').innerHTML = '<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">edit</span> Edit Staff Member';
+  document.getElementById('staffModalBtn').innerHTML = '<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">save</span> Update Staff';
+  
+  document.getElementById('staffNameInput').value = staff.name;
+  document.getElementById('staffDeptInput').value = staff.dept;
+  document.getElementById('staffDesigInput').value = staff.designation;
+  // Fallback date string logic if needed
+  document.getElementById('staffJoinInput').value = '';
+  
+  openModal('modalAddStaff');
+}
+
+function saveStaff() {
+  const name = document.getElementById('staffNameInput').value;
+  const dept = document.getElementById('staffDeptInput').value;
+  const desig = document.getElementById('staffDesigInput').value;
+  const join = document.getElementById('staffJoinInput').value;
+  
+  if(name) {
+    if (editingStaffId) {
+      const staff = NSSE_DATA.staff.find(s => s.id === editingStaffId);
+      if (staff) {
+        staff.name = name;
+        staff.dept = dept;
+        staff.designation = desig;
+        if (join) staff.join = join.split('-')[0];
+      }
+      showToast('Staff member updated successfully!');
+    } else {
+      NSSE_DATA.staff.unshift({
+        id: 'ST00' + (NSSE_DATA.staff.length + 1),
+        name: name,
+        dept: dept,
+        designation: desig,
+        join: join ? join.split('-')[0] : new Date().getFullYear().toString(),
+        status: 'Active'
+      });
+      NSSE_DATA.adminStats.totalStaff++;
+      showToast('Staff member added successfully!');
+    }
+    saveDB();
+    renderStaff();
+    animateCounters();
+  }
+  
+  closeModal('modalAddStaff');
+}
+
+function saveClass() {
+  const name = document.getElementById('classNameInput').value;
+  const sec = document.getElementById('classSecInput').value;
+  const teacher = document.getElementById('classTeacherInput').value;
+
+  if (name) {
+    NSSE_DATA.classes.push({
+      id: 'C' + (NSSE_DATA.classes.length + 1).toString().padStart(2, '0'),
+      name: name,
+      fullName: name,
+      sections: sec ? sec.split(',').map(s => s.trim()) : ['A'],
+      students: 0,
+      teacher: teacher,
+      icon: '<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">school</span>',
+      status: 'Active'
+    });
+    saveDB();
+    renderClassGrid();
+  }
+  
+  closeModal('modalAddClass');
+  showToast('Class added successfully!');
+}
+
+/* ── Attendance Records ── */
+function renderAttendance() {
+  const tbody = document.getElementById('attRecordsBody');
+  if (!tbody) return;
+  tbody.innerHTML = NSSE_DATA.classes.slice(0,8).map(c => {
+    const pct = Math.floor(90 + Math.random() * 9);
+    const absent = Math.floor(c.students * (1 - pct/100));
+    const present = c.students - absent;
+    return `
+      <tr>
+        <td><strong>${c.name}</strong></td>
+        <td>${c.sections.join(', ')}</td>
+        <td>${c.students}</td>
+        <td style="color:var(--success); font-weight:600">${present}</td>
+        <td style="color:var(--danger); font-weight:600">${absent}</td>
+        <td>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="flex:1; height:6px; background:var(--gray-200); border-radius:3px; overflow:hidden;">
+              <div style="width:${pct}%; height:100%; background:linear-gradient(90deg,var(--green-lime),var(--green-mid)); border-radius:3px;"></div>
+            </div>
+            <span style="font-size:.82rem; font-weight:700; color:var(--green-primary)">${pct}%</span>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderStaffAttendance() {
+  const tbody = document.getElementById('staffAttRecordsBody');
+  if (!tbody) return;
+  const sampleStaff = [
+    { name: 'Dr. Imran Qureshi', dept: 'Management', in: '07:45 AM', out: '---', status: 'Present' },
+    { name: 'Mr. Asad Noor', dept: 'Mathematics', in: '07:50 AM', out: '---', status: 'Present' },
+    { name: 'Mrs. Saira Ahmed', dept: 'English', in: '08:05 AM', out: '---', status: 'Late' },
+    { name: 'Mr. Farhan Khan', dept: 'Science', in: '---', out: '---', status: 'Absent' },
+    { name: 'Mr. Riaz Hussain', dept: 'English', in: '07:55 AM', out: '---', status: 'Present' }
+  ];
+  
+  tbody.innerHTML = sampleStaff.map(s => `
+    <tr>
+      <td><strong>${s.name}</strong></td>
+      <td>${s.dept}</td>
+      <td>
+        <span class="badge ${s.status==='Present'?'badge-green':s.status==='Late'?'badge-warn':'badge-danger'}">
+          ${s.status}
+        </span>
+      </td>
+      <td>${s.in}</td>
+      <td>${s.out}</td>
+    </tr>
+  `).join('');
+}
+
+/* ── Results ── */
+function renderResults() {
+  const tbody = document.getElementById('resultBody');
+  if (!tbody) return;
+  const rows = [
+    ['Grade 10','Mathematics','Mrs. Shazia Parveen','10 Jun 2026','Uploaded'],
+    ['Grade 10','English','Mr. Riaz Hussain','10 Jun 2026','Uploaded'],
+    ['Grade 9','Mathematics','Mr. Asad Noor','12 Jun 2026','Pending'],
+    ['Grade 9','English','Mrs. Saira Ahmed','12 Jun 2026','Pending'],
+    ['Grade 8','General Science','Mr. Usman Ali','14 Jun 2026','Pending'],
+    ['Grade 8','Mathematics','Mrs. Amna Riaz','14 Jun 2026','Uploaded'],
+  ];
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td><strong>${r[0]}</strong></td>
+      <td>${r[1]}</td>
+      <td>${r[2]}</td>
+      <td>${r[3]}</td>
+      <td><span class="badge ${r[4]==='Uploaded'?'badge-green':'badge-warn'}">${r[4]}</span></td>
+      <td>
+        ${r[4]==='Pending'
+          ? `<button class="btn btn-sm btn-primary" onclick="uploadResult(this)"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">upload</span> Upload</button>`
+          : `<button class="btn btn-sm btn-outline"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">visibility</span> View</button>`
+        }
+      </td>
+    </tr>
+  `).join('');
+}
+
+function uploadResult(btn) {
+  btn.innerHTML = '<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span> Done';
+  btn.disabled = true;
+  btn.style.background = 'var(--success)';
+  showToast('Result uploaded!');
+  
+  // Fake update count for demo
+  const rc = document.getElementById('resCounter');
+  if (rc) {
+    let count = parseInt(rc.textContent);
+    if (count > 0) {
+      count--;
+      rc.textContent = count + ' Pending Uploads';
+      const rq = document.getElementById('resQuickText');
+      if (rq) rq.textContent = count + ' pending uploads';
+    }
+  }
+}
+
+function saveSettings() {
+  const sName = document.getElementById('setSchoolName').value;
+  const sSession = document.getElementById('setSession').value;
+  const sEmail = document.getElementById('setEmail').value;
+  const sPhone = document.getElementById('setPhone').value;
+  const sAddress = document.getElementById('setAddress').value;
+  
+  if (sName) NSSE_DATA.school.name = sName;
+  if (sSession) NSSE_DATA.school.session = sSession;
+  if (sEmail) NSSE_DATA.school.email = sEmail;
+  if (sPhone) NSSE_DATA.school.phone = sPhone;
+  if (sAddress) NSSE_DATA.school.address = sAddress;
+  
+  saveDB();
+  showToast('System settings updated successfully!');
+}
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', () => {
+  const session = Auth.getSession();
+  if (session && session.role === 'principal') {
+    document.getElementById('navGroupFinance').style.display = 'none';
+    document.getElementById('sec-finance').style.display = 'none';
+    document.getElementById('sec-vouchers').style.display = 'none';
+  }
+  
+  renderAdmissions('admTableBody');
+  renderAdmissions('fullAdmTableBody');
+  renderClassGrid();
+  renderStaff();
+  animateCounters();
+  animateRing();
+  initFinanceChart();
+});
+</script>
+</body>
+</html>

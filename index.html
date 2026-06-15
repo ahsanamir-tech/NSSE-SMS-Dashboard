@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSSE — School Management System | Sign In</title>
+  <meta name="description" content="Nawaz Sharif School of Eminence — Secure role-based portal for administrators, teachers, and students.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body class="login-page">
+
+<div class="login-container">
+
+  <!-- ── Left Hero Panel ── -->
+  <aside class="login-hero">
+    <div class="login-hero-content">
+
+      <div class="hero-logo-ring">
+        <div class="hero-logo-inner">NSSE</div>
+      </div>
+
+      <div class="hero-school-name">Nawaz Sharif School<br>of Eminence</div>
+      <div class="hero-tagline">Excellence Through Knowledge</div>
+
+      <div class="hero-features">
+        <div class="hero-feature">
+          <span class="hero-feature-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">security</span></span>
+          <span class="hero-feature-text">Role-Based Access Control (RBAC)</span>
+        </div>
+        <div class="hero-feature">
+          <span class="hero-feature-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">bar_chart</span></span>
+          <span class="hero-feature-text">Real-time Academic Dashboards</span>
+        </div>
+        <div class="hero-feature">
+          <span class="hero-feature-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">receipt_long</span></span>
+          <span class="hero-feature-text">Offline Fee Voucher Generation</span>
+        </div>
+        <div class="hero-feature">
+          <span class="hero-feature-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">content_paste</span></span>
+          <span class="hero-feature-text">Attendance & Results Management</span>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-val">690</div>
+          <div class="hero-stat-label">Students</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">42</div>
+          <div class="hero-stat-label">Staff</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">12</div>
+          <div class="hero-stat-label">Classes</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">96%</div>
+          <div class="hero-stat-label">Attendance</div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ── Right Form Panel ── -->
+  <main class="login-form-panel">
+    <div class="login-form-wrap">
+
+      <div class="login-form-header">
+        <h1 class="login-form-title">Welcome Back <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">waving_hand</span></h1>
+        <p class="login-form-sub">Sign in to your NSSE portal</p>
+      </div>
+
+      <!-- Role Selector -->
+      <div class="form-group mb-4">
+        <label class="form-label">Select Your Role</label>
+        <div class="role-selector" id="roleSelector">
+          <div class="role-option selected" data-role="super_admin">
+            <span class="role-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">admin_panel_settings</span></span>Super Admin
+          </div>
+          <div class="role-option" data-role="principal">
+            <span class="role-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">school</span></span>Principal
+          </div>
+          <div class="role-option" data-role="teacher">
+            <span class="role-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">square_foot</span></span>Teacher
+          </div>
+          <div class="role-option" data-role="accounts">
+            <span class="role-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">account_balance_wallet</span></span>Accounts
+          </div>
+          <div class="role-option" data-role="admission">
+            <span class="role-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">edit_document</span></span>Admission
+          </div>
+          <div class="role-option" data-role="student">
+            <span class="role-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">backpack</span></span>Student
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"><span>Enter Credentials</span></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" novalidate>
+        <div class="form-group mb-4">
+          <label class="form-label" for="username">Username</label>
+          <div class="input-wrap">
+            <input type="text" id="username" class="form-control" placeholder="Enter your username" autocomplete="username">
+            <span class="input-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">person</span></span>
+          </div>
+        </div>
+
+        <div class="form-group mb-4">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrap" style="position:relative;">
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password">
+            <span class="input-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">lock</span></span>
+            <span class="eye-toggle" id="eyeToggle" onclick="togglePwd()"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">visibility</span></span>
+          </div>
+        </div>
+
+        <!-- Demo hint -->
+        <div class="demo-hint" id="demoHint">
+          <span class="hint-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">lightbulb</span></span>
+          <span id="demoHintText">Demo: username <strong>superadmin</strong> / password <strong>admin123</strong></span>
+        </div>
+
+        <button type="submit" class="login-btn mt-4" id="loginBtn">
+          Sign In to Portal →
+        </button>
+
+        <div id="loginError" class="mt-4" style="display:none;">
+          <div class="demo-hint" style="background:#fee2e2; border-color:#fca5a5; color:#991b1b;">
+            <span class="hint-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">warning</span></span>
+            <span id="errorMsg">Invalid credentials.</span>
+          </div>
+        </div>
+      </form>
+
+      <p class="login-footer-text mt-6">
+        © 2026 Nawaz Sharif School of Eminence · All rights reserved<br>
+        <span style="color:var(--green-mid);">Session 2025–2026</span>
+      </p>
+    </div>
+  </main>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script>
+'use strict';
+
+/* ── Demo credentials per role ── */
+const DEMO_CREDS = {
+  super_admin: { u: 'superadmin', p: 'admin123' },
+  director:    { u: 'director',   p: 'dir123'   },
+  principal:   { u: 'principal',  p: 'prin123'  },
+  teacher:     { u: 'teacher',    p: 'teach123' },
+  accounts:    { u: 'accounts',   p: 'acc123'   },
+  admission:   { u: 'admission',  p: 'adm123'   },
+  student:     { u: 'student',    p: 'stu123'   },
+};
+
+let selectedRole = 'super_admin';
+
+/* Auto-fill on role select */
+function updateHint(role) {
+  const c = DEMO_CREDS[role];
+  document.getElementById('demoHintText').innerHTML =
+    `Demo: username <strong>${c.u}</strong> / password <strong>${c.p}</strong>`;
+  document.getElementById('username').value = c.u;
+  document.getElementById('password').value = c.p;
+}
+
+/* Role selector */
+document.querySelectorAll('.role-option').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.role-option').forEach(r => r.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedRole = el.dataset.role;
+    updateHint(selectedRole);
+  });
+});
+
+/* Init */
+updateHint('super_admin');
+
+/* Password toggle */
+function togglePwd() {
+  const inp = document.getElementById('password');
+  const eye = document.getElementById('eyeToggle');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  eye.innerHTML = inp.type === 'password' ? '<span class=\"material-symbols-outlined\" style=\"font-size: inherit; vertical-align: middle;\">visibility</span>' : '<span class=\"material-symbols-outlined\" style=\"font-size: inherit; vertical-align: middle;\">visibility_off</span>';
+}
+
+/* Form submit */
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const errDiv = document.getElementById('loginError');
+  const errMsg = document.getElementById('errorMsg');
+
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+
+  /* Loading state */
+  btn.innerHTML = '<span class="btn-spinner"></span> Authenticating...';
+  btn.disabled = true;
+  errDiv.style.display = 'none';
+
+  setTimeout(() => {
+    const result = Auth.login(username, password, selectedRole);
+    btn.innerHTML = 'Sign In to Portal →';
+    btn.disabled = false;
+
+    if (result.success) {
+      btn.innerHTML = '<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span> Redirecting...';
+      btn.style.background = 'linear-gradient(135deg, var(--green-mid), var(--green-lime))';
+      showToast(`Welcome back, ${result.session.name}!`);
+      setTimeout(() => window.location.href = result.redirect, 800);
+    } else {
+      errDiv.style.display = 'block';
+      errMsg.textContent = result.message;
+      document.getElementById('loginForm').classList.add('shake');
+      setTimeout(() => document.getElementById('loginForm').classList.remove('shake'), 500);
+    }
+  }, 900);
+});
+
+/* Toast helper */
+function showToast(msg, type = '') {
+  const tc = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast${type ? ' ' + type : ''}`;
+  t.textContent = msg;
+  tc.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+/* Shake animation */
+const style = document.createElement('style');
+style.textContent = `@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} } .shake { animation: shake .4s ease; }`;
+document.head.appendChild(style);
+
+/* If already logged in, redirect */
+const existing = Auth.getSession();
+if (existing) window.location.href = Auth.ROLE_ROUTES[existing.role];
+</script>
+</body>
+</html>

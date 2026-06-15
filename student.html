@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSSE — Student Portal</title>
+  <meta name="description" content="Nawaz Sharif School of Eminence — Student Portal">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="app-shell">
+
+  <!-- ════════ SIDEBAR ════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo-placeholder">NSSE</div>
+      <div class="sidebar-brand-text">
+        <span class="sidebar-brand-name">Nawaz Sharif School<br>of Eminence</span>
+        <span class="sidebar-brand-sub">Student Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Academics</div>
+        <div class="nav-item active" onclick="showSection('dashboard')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">home</span></span> My Dashboard</div>
+        <div class="nav-item" onclick="showSection('academics')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">bar_chart</span></span> My Academics</div>
+        <div class="nav-item" onclick="showSection('diary')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">book</span></span> Class Diary</div>
+        <div class="nav-item" onclick="showSection('attendance')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span></span> My Attendance</div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Finance</div>
+        <div class="nav-item" onclick="showSection('fees')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">receipt_long</span></span> Fee Voucher</div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Requests</div>
+        <div class="nav-item" onclick="showSection('leave')"><span class="nav-icon"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">content_paste</span></span> Leave Application</div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebarAvatar">AN</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebarName">Ahmed Nawaz</span>
+          <span class="user-role" id="sidebarClass">Grade 9 – A</span>
+        </div>
+        <button class="logout-btn" onclick="Auth.logout()" title="Logout"><span class="material-symbols-outlined" style="font-size: 1.1rem;">logout</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════════ MAIN ════════ -->
+  <div class="main-content">
+    <header class="top-header">
+      <div class="header-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div>
+          <div class="page-title" id="pageTitle">Student Portal</div>
+          <div class="page-subtitle" id="pageSubtitle">View-Only Access</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-date" id="headerDate">—</div>
+        <button class="notif-btn"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">notifications</span><span class="notif-dot"></span></button>
+        <div class="header-avatar" id="headerAvatar">AN</div>
+      </div>
+    </header>
+
+    <main class="page-body">
+
+      <!-- ── DASHBOARD ── -->
+      <section id="sec-dashboard">
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner animate-fade-up">
+          <div class="welcome-text">
+            <div class="welcome-greeting">Welcome, Student</div>
+            <div class="welcome-name" id="welcomeName">Ahmed Nawaz</div>
+            <div class="welcome-sub">
+              <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">badge</span> Roll No: NSSE-2026-0047 &nbsp;·&nbsp;
+              <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">school</span> Grade 9 – Section A &nbsp;·&nbsp;
+              <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span> Session 2025–2026
+            </div>
+          </div>
+          <div class="welcome-stats">
+            <div class="welcome-stat">
+              <div class="welcome-stat-val">3.72</div>
+              <div class="welcome-stat-label">Current GPA</div>
+            </div>
+            <div class="welcome-stat">
+              <div class="welcome-stat-val">92%</div>
+              <div class="welcome-stat-label">Attendance</div>
+            </div>
+            <div class="welcome-stat">
+              <div class="welcome-stat-val">#4</div>
+              <div class="welcome-stat-label">Class Rank</div>
+            </div>
+          </div>
+          <div class="welcome-art"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">backpack</span></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+          <div class="stat-card">
+            <div class="stat-icon-wrap lime"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">school</span></div>
+            <div class="stat-data">
+              <div class="stat-val">3.72</div>
+              <div class="stat-label">Current GPA</div>
+              <div class="stat-change up">↑ Out of 4.00</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap green"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">trending_up</span></div>
+            <div class="stat-data">
+              <div class="stat-val">85.4%</div>
+              <div class="stat-label">Overall Percentage</div>
+              <div class="stat-change up">↑ B+ Average</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap blue"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span></div>
+            <div class="stat-data">
+              <div class="stat-val">92%</div>
+              <div class="stat-label">Attendance Rate</div>
+              <div class="stat-change up">↑ Above required 80%</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap warn"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">emoji_events</span></div>
+            <div class="stat-data">
+              <div class="stat-val">#4</div>
+              <div class="stat-label">Class Rank</div>
+              <div class="stat-change up">↑ Out of 26 students</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GPA Ring + Today's Diary -->
+        <div class="content-grid content-grid-2">
+
+          <!-- GPA Visual -->
+          <div class="card">
+            <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">track_changes</span> Academic Performance</h3></div>
+            <div class="card-body">
+              <div class="gpa-display" style="flex-direction:row; gap:var(--space-6); align-items:center; flex-wrap:wrap;">
+                <div class="progress-ring">
+                  <svg width="130" height="130" viewBox="0 0 130 130">
+                    <circle class="ring-bg" cx="65" cy="65" r="54" stroke-width="12"/>
+                    <circle class="ring-fill" id="gpaRing" cx="65" cy="65" r="54" stroke-width="12"
+                      stroke-dasharray="339" stroke-dashoffset="339"/>
+                  </svg>
+                  <div class="ring-text" style="font-size:1.6rem;">85%</div>
+                </div>
+                <div>
+                  <div style="margin-bottom:var(--space-3);">
+                    <div style="font-size:.8rem; color:var(--text-muted); margin-bottom:4px;">GPA</div>
+                    <div style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; color:var(--green-dark);">3.72 / 4.00</div>
+                  </div>
+                  <div style="margin-bottom:var(--space-3);">
+                    <div style="font-size:.8rem; color:var(--text-muted); margin-bottom:4px;">Class Rank</div>
+                    <div style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; color:var(--green-dark);">#4 of 26</div>
+                  </div>
+                  <div>
+                    <div style="font-size:.8rem; color:var(--text-muted); margin-bottom:4px;">Attendance</div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <div style="flex:1; height:8px; background:var(--gray-200); border-radius:4px; overflow:hidden;">
+                        <div style="width:92%; height:100%; background:linear-gradient(90deg,var(--green-lime),var(--green-mid)); border-radius:4px;"></div>
+                      </div>
+                      <span style="font-weight:700; color:var(--green-primary);">92%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Today's Diary -->
+          <div class="card">
+            <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">book</span> Today's Homework</h3></div>
+            <div class="card-body" id="dashDiary"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── ACADEMICS ── -->
+      <section id="sec-academics" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">My Academic Results</h2>
+          <span class="badge badge-lime">Session 2025–2026</span>
+        </div>
+
+        <!-- Subject Cards -->
+        <div class="card mb-4" style="margin-bottom:var(--space-4);">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">content_paste</span> Subject-wise Performance</h3></div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Subject</th><th>Teacher</th><th>Marks</th><th>Total</th><th>Grade</th><th>Progress</th></tr>
+                </thead>
+                <tbody id="academicsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Card -->
+        <div class="card">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">bar_chart</span> Overall Summary</h3></div>
+          <div class="card-body">
+            <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
+              <div class="stat-card" style="flex-direction:column; text-align:center;">
+                <div class="stat-val">598/700</div>
+                <div class="stat-label">Total Marks</div>
+              </div>
+              <div class="stat-card" style="flex-direction:column; text-align:center;">
+                <div class="stat-val">85.4%</div>
+                <div class="stat-label">Percentage</div>
+              </div>
+              <div class="stat-card" style="flex-direction:column; text-align:center;">
+                <div class="stat-val">3.72</div>
+                <div class="stat-label">GPA</div>
+              </div>
+              <div class="stat-card" style="flex-direction:column; text-align:center;">
+                <div class="stat-val">#4</div>
+                <div class="stat-label">Class Rank</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── DIARY ── -->
+      <section id="sec-diary" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Class Diary</h2>
+          <span class="badge badge-green">View Only</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">book</span> Homework & Assignments</h3></div>
+          <div class="card-body" id="fullDiaryList"></div>
+        </div>
+      </section>
+
+      <!-- ── ATTENDANCE ── -->
+      <section id="sec-attendance" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">My Attendance Record</h2>
+          <span class="badge badge-green">92% Overall</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span> Monthly Attendance — June 2026</h3></div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Date</th><th>Day</th><th>Status</th><th>Remarks</th></tr></thead>
+                <tbody id="attBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FEE VOUCHER ── -->
+      <section id="sec-fees" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Fee Voucher</h2>
+          <span class="badge badge-warn">Due: 25 June 2026</span>
+        </div>
+
+        <!-- Fee Status -->
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr); margin-bottom:var(--space-5);">
+          <div class="stat-card">
+            <div class="stat-icon-wrap warn"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">receipt_long</span></div>
+            <div class="stat-data">
+              <div class="stat-val">PKR 4,700</div>
+              <div class="stat-label">Current Month Fee</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap danger"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">warning</span></div>
+            <div class="stat-data">
+              <div class="stat-val">PKR 0</div>
+              <div class="stat-label">Outstanding Dues</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap green"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span></div>
+            <div class="stat-data">
+              <div class="stat-val">25 Jun</div>
+              <div class="stat-label">Due Date</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">receipt_long</span> June 2026 Fee Details</h3></div>
+          <div class="card-body">
+            <div class="content-grid content-grid-2" style="gap:var(--space-6);">
+              <!-- Fee Breakdown -->
+              <div>
+                <table class="data-table" style="margin-bottom:var(--space-4);">
+                  <thead><tr><th>Fee Head</th><th style="text-align:right;">Amount</th></tr></thead>
+                  <tbody id="feeBreakdown"></tbody>
+                  <tfoot>
+                    <tr style="background:linear-gradient(135deg,var(--green-dark),var(--green-primary));">
+                      <td style="color:#fff; font-weight:700; padding:12px 16px;">Total Payable</td>
+                      <td style="text-align:right; color:var(--green-lime); font-family:var(--font-display); font-size:1.1rem; font-weight:800; padding:12px 16px;" id="feeTotal">—</td>
+                    </tr>
+                  </tfoot>
+                </table>
+                <div style="font-size:.8rem; color:var(--text-muted); margin-bottom:var(--space-4); padding:var(--space-3); background:var(--green-pale); border-radius:var(--radius-md); border-left:3px solid var(--green-lime);">
+                  <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">info</span> Pay at school cash counter only. Bring this voucher to the accounts office.
+                </div>
+                <button class="btn btn-primary" onclick="printVoucher()">
+                  <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">print</span> Download / Print Fee Voucher
+                </button>
+              </div>
+
+              <!-- Voucher Preview -->
+              <div class="voucher-preview">
+                <div style="background:linear-gradient(135deg,var(--green-dark),var(--green-primary)); color:#fff; padding:var(--space-4); border-radius:var(--radius-md); text-align:center; margin-bottom:var(--space-3);">
+                  <div style="font-family:var(--font-display); font-weight:800; font-size:1rem;">NSSE</div>
+                  <div style="font-size:.75rem; opacity:.8;">Nawaz Sharif School of Eminence</div>
+                </div>
+                <div style="font-size:.82rem;">
+                  <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed var(--gray-200);">
+                    <span style="color:var(--text-muted);">Student:</span> <strong>Ahmed Nawaz</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed var(--gray-200);">
+                    <span style="color:var(--text-muted);">Roll No:</span> <strong>NSSE-2026-0047</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed var(--gray-200);">
+                    <span style="color:var(--text-muted);">Class:</span> <strong>Grade 9 – A</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed var(--gray-200);">
+                    <span style="color:var(--text-muted);">Month:</span> <strong>June 2026</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:8px 0; background:var(--green-pale); margin-top:4px; border-radius:4px; padding-left:8px; padding-right:8px;">
+                    <span style="font-weight:700; color:var(--green-dark);">Total:</span>
+                    <strong style="color:var(--green-primary); font-size:1rem;">PKR 4,700</strong>
+                  </div>
+                  <div style="text-align:center; color:var(--danger); font-size:.75rem; font-weight:700; margin-top:8px;">
+                    Due Date: 25 June 2026
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── LEAVE APPLICATION ── -->
+      <section id="sec-leave" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">Leave Application</h2>
+        </div>
+
+        <div class="content-grid content-grid-2">
+          <!-- Application Form -->
+          <div class="card">
+            <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">content_paste</span> Submit Leave Request</h3></div>
+            <div class="card-body">
+              <div class="form-group mb-4">
+                <label class="form-label">Leave Type</label>
+                <select class="form-control" id="leaveType">
+                  <option>Medical / Health</option>
+                  <option>Family Function</option>
+                  <option>Urgent Matter</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="content-grid content-grid-2" style="gap:var(--space-4); margin-bottom:var(--space-4);">
+                <div class="form-group">
+                  <label class="form-label">From Date</label>
+                  <input class="form-control" type="date" id="leaveFrom">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">To Date</label>
+                  <input class="form-control" type="date" id="leaveTo">
+                </div>
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label">Guardian Contact</label>
+                <input class="form-control" placeholder="+92-3XX-XXXXXXX">
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label">Reason (detailed)</label>
+                <textarea class="form-control" rows="4" placeholder="Please describe the reason for leave..."></textarea>
+              </div>
+              <button class="btn btn-primary w-full" onclick="submitLeave()">
+                <span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">send</span> Submit Application
+              </button>
+            </div>
+          </div>
+
+          <!-- History -->
+          <div class="card">
+            <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">history</span> Leave History</h3></div>
+            <div class="card-body" id="leaveHistory"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/voucher.js"></script>
+<script>
+'use strict';
+
+/* ── Auth ── */
+const session = Auth.requireAuth(['student']);
+if (session) {
+  document.getElementById('sidebarAvatar').textContent = session.avatar;
+  document.getElementById('sidebarName').textContent   = session.name;
+  document.getElementById('headerAvatar').textContent  = session.avatar;
+  document.getElementById('welcomeName').textContent   = session.name;
+  if (session.class) document.getElementById('sidebarClass').textContent = session.class;
+}
+
+document.getElementById('headerDate').textContent =
+  new Date().toLocaleDateString('en-PK',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+
+/* ── Section Nav ── */
+const sections = ['dashboard','academics','diary','attendance','fees','leave'];
+const titles = {
+  dashboard:  ['My Dashboard', 'Your academic overview'],
+  academics:  ['My Academics', 'Subject-wise marks and grades'],
+  diary:      ['Class Diary', 'Homework and assignments'],
+  attendance: ['My Attendance', 'Your attendance record'],
+  fees:       ['Fee Voucher', 'Current month fee details'],
+  leave:      ['Leave Application', 'Submit and track leave requests'],
+};
+
+function showSection(name) {
+  sections.forEach(s => {
+    const el = document.getElementById(`sec-${s}`);
+    if (el) el.classList.toggle('hidden', s !== name);
+  });
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const [t, s] = titles[name] || ['Dashboard',''];
+  document.getElementById('pageTitle').textContent    = t;
+  document.getElementById('pageSubtitle').textContent = s;
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('active');
+}
+function showToast(msg) {
+  const tc = document.getElementById('toast-container');
+  const t  = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  tc.appendChild(t); setTimeout(() => t.remove(), 3500);
+}
+
+/* ── GPA Ring ── */
+function animateGPARing() {
+  const circle = document.getElementById('gpaRing');
+  if (!circle) return;
+  const pct = NSSE_DATA.studentAcademics.percentage;
+  const r   = 54;
+  const circ = 2 * Math.PI * r;
+  const offset = circ - (pct / 100) * circ;
+  setTimeout(() => { circle.style.strokeDashoffset = offset; }, 400);
+}
+
+/* ── Academics Table ── */
+function renderAcademics() {
+  const tbody = document.getElementById('academicsTable');
+  if (!tbody) return;
+  const subjects = NSSE_DATA.studentAcademics.subjects;
+  tbody.innerHTML = subjects.map(s => {
+    const pct = Math.round((s.marks / s.total) * 100);
+    const gradeColor = s.marks >= 90 ? 'var(--success)' : s.marks >= 80 ? 'var(--green-primary)' : s.marks >= 70 ? 'var(--green-mid)' : 'var(--warning)';
+    return `
+      <tr>
+        <td><strong>${s.name}</strong></td>
+        <td style="font-size:.8rem; color:var(--text-muted);">${s.teacher}</td>
+        <td style="font-weight:700; color:var(--green-dark);">${s.marks}</td>
+        <td style="color:var(--text-muted);">${s.total}</td>
+        <td><span style="font-weight:800; color:${gradeColor};">${s.grade}</span></td>
+        <td>
+          <div style="display:flex; align-items:center; gap:8px; min-width:120px;">
+            <div style="flex:1; height:6px; background:var(--gray-200); border-radius:3px; overflow:hidden;">
+              <div style="width:${pct}%; height:100%; background:linear-gradient(90deg,var(--green-lime),var(--green-mid)); border-radius:3px;"></div>
+            </div>
+            <span style="font-size:.78rem; font-weight:600; color:var(--green-primary); min-width:36px;">${pct}%</span>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+/* ── Diary ── */
+function renderDiary(containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = NSSE_DATA.diary.map(d => `
+    <div class="diary-entry">
+      <div class="diary-subject">${d.subject}</div>
+      <div class="diary-text">${d.text}</div>
+      <div class="diary-date"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span> ${d.date}</div>
+    </div>
+  `).join('');
+}
+
+/* ── Attendance Table ── */
+function renderAttendance() {
+  const tbody = document.getElementById('attBody');
+  if (!tbody) return;
+  const days = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
+  const statuses = ['Present','Present','Present','Absent','Present','Present','Present','Present','Late','Present','Present','Present','Present','Present','Present'];
+  tbody.innerHTML = Array.from({length:15}, (_,i) => {
+    const date = 1 + i;
+    const dayIdx = (i % 5);
+    const status = statuses[i];
+    const badge = status==='Present' ? 'badge-green' : status==='Absent' ? 'badge-danger' : 'badge-warn';
+    return `
+      <tr>
+        <td>${String(date).padStart(2,'0')} Jun 2026</td>
+        <td>${days[dayIdx]}</td>
+        <td><span class="badge ${badge}">${status}</span></td>
+        <td style="font-size:.8rem; color:var(--text-muted);">${status==='Absent'?'Notified guardian':status==='Late'?'Arrived 5 min late':'—'}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+/* ── Fee ── */
+function renderFee() {
+  const tbody = document.getElementById('feeBreakdown');
+  const total  = document.getElementById('feeTotal');
+  if (!tbody) return;
+  const v = NSSE_DATA.feeVoucher;
+  tbody.innerHTML = v.items.map(item => `
+    <tr>
+      <td>${item.label}</td>
+      <td style="text-align:right; font-weight:600;">PKR ${item.amount.toLocaleString()}</td>
+    </tr>
+  `).join('');
+  if (total) total.textContent = `PKR ${v.total.toLocaleString()}`;
+}
+
+function printVoucher() {
+  generateFeeVoucher(NSSE_DATA.feeVoucher, NSSE_DATA.school);
+}
+
+/* ── Leave ── */
+function renderLeaveHistory() {
+  const el = document.getElementById('leaveHistory');
+  if (!el) return;
+  el.innerHTML = NSSE_DATA.leaveHistory.map(l => `
+    <div class="leave-status ${l.status.toLowerCase()}">
+      <span style="font-size:1.2rem;">${l.status==='Approved'?'<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">check_circle</span>':'<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">hourglass_empty</span>'}</span>
+      <div>
+        <div style="font-weight:600; color:var(--green-dark);">${l.reason}</div>
+        <div style="font-size:.78rem; color:var(--text-muted);"><span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">calendar_month</span> ${l.fromDate} → ${l.toDate}</div>
+        <div style="margin-top:4px;"><span class="badge ${l.status==='Approved'?'badge-green':'badge-warn'}">${l.status}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function submitLeave() {
+  const from = document.getElementById('leaveFrom').value;
+  const to   = document.getElementById('leaveTo').value;
+  const type = document.getElementById('leaveType').value;
+  
+  if (!from || !to) {
+    showToast('<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">warning</span> Please select leave dates.');
+    return;
+  }
+  
+  NSSE_DATA.leaveHistory.unshift({
+    id: 'LV00' + (NSSE_DATA.leaveHistory.length + 1),
+    fromDate: from,
+    toDate: to,
+    reason: type,
+    status: 'Pending'
+  });
+  saveDB();
+  renderLeaveHistory();
+  
+  showToast('<span class="material-symbols-outlined" style="font-size: inherit; vertical-align: middle;">send</span> Leave application submitted successfully! Awaiting approval.');
+}
+
+/* ── Set today's date as default ── */
+const today = new Date().toISOString().split('T')[0];
+const lf = document.getElementById('leaveFrom');
+const lt = document.getElementById('leaveTo');
+if (lf) lf.value = today;
+if (lt) lt.value = today;
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', () => {
+  animateGPARing();
+  renderAcademics();
+  renderDiary('dashDiary');
+  renderDiary('fullDiaryList');
+  renderAttendance();
+  renderFee();
+  renderLeaveHistory();
+});
+</script>
+</body>
+</html>
